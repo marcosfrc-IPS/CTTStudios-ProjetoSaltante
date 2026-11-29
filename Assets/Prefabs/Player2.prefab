@@ -196,6 +196,7 @@ MonoBehaviour:
   groundCheck: {fileID: 1023748806451972691}
   animator: {fileID: 2505483193735691557}
   spriteRenderer: {fileID: 5743386712702431190}
+  moveInput: 0
 --- !u!114 &2568850410102509759
 MonoBehaviour:
   m_ObjectHideFlags: 0
