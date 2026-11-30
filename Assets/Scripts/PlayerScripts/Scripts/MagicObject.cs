@@ -4,10 +4,10 @@ public class MagicObject : MonoBehaviour
 {
     [SerializeField] private PlayerMovement playerMovement;
 
-    private float direction = 1.0f;
+    [SerializeField] private float direction = 1.0f;
 
-    private float addForce = 10.0f;
-    private float lifeTime = 5.0f;
+    [SerializeField] private float addForce = 10.0f;
+    [SerializeField] private float lifeTime = 5.0f;
 
     private Rigidbody2D body;
     private bool initialized;
@@ -66,6 +66,9 @@ public class MagicObject : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        var target = collision.collider.GetComponentInParent<Possessable>();
+        if (target != null) target.Possess();
+
         Destroy(gameObject);
     }
 }
