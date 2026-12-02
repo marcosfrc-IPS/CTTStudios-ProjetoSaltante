@@ -48,6 +48,7 @@ GameObject:
   - component: {fileID: 3127968731846011177}
   - component: {fileID: 4187652121678019518}
   - component: {fileID: 1023748806451972691}
+  - component: {fileID: 509332815020808589}
   m_Layer: 0
   m_Name: Player2
   m_TagString: Untagged
@@ -65,7 +66,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -7.04408, y: -3.41, z: 0}
-  m_LocalScale: {x: 5.9476156, y: 6.2262883, z: 9.7438}
+  m_LocalScale: {x: 25, y: 25, z: 25}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2530349339162592051}
@@ -191,11 +192,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc8d63b387798ce428944d39d4d73e2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  maxSpeed: 5
+  maxSpeed: 15
   moveAction: {fileID: -5179734120483165479, guid: c254a26f1dff06a429389131c58c6dc8, type: 3}
   groundCheck: {fileID: 1023748806451972691}
   animator: {fileID: 2505483193735691557}
   spriteRenderer: {fileID: 5743386712702431190}
+  moveInput: 0
 --- !u!114 &2568850410102509759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208,7 +210,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea7d149653d4e9d4dbd79234d997815e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
-  jumpSpeed: 12
+  jumpSpeed: 40
   jumpAction: {fileID: -3300359861377855678, guid: c254a26f1dff06a429389131c58c6dc8, type: 3}
   groundCheck: {fileID: 1023748806451972691}
 --- !u!114 &3127968731846011177
@@ -288,3 +290,19 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+--- !u!114 &509332815020808589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9031846250752108542}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e97bc238720998d4c88558c19296e9a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreateMagicObject
+  inputCreateMagic: {fileID: 0}
+  player: {fileID: 0}
+  prefabMagic: {fileID: 0}
+  spawnOffsetX: 1

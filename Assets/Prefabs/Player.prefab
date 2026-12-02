@@ -65,7 +65,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -8.26, y: -2.99, z: 0}
-  m_LocalScale: {x: 5.9476156, y: 6.2262883, z: 9.7438}
+  m_LocalScale: {x: 25, y: 25, z: 25}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 861136430824396658}
@@ -191,11 +191,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc8d63b387798ce428944d39d4d73e2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  maxSpeed: 5
+  maxSpeed: 15
   moveAction: {fileID: -5179734120483165479, guid: c254a26f1dff06a429389131c58c6dc8, type: 3}
   groundCheck: {fileID: 7008196486750286001}
   animator: {fileID: 3669625004051114345}
   spriteRenderer: {fileID: 6976108645423987467}
+  moveInput: 0
 --- !u!114 &2392298380442672650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208,7 +209,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea7d149653d4e9d4dbd79234d997815e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
-  jumpSpeed: 12
+  jumpSpeed: 40
   jumpAction: {fileID: -3300359861377855678, guid: c254a26f1dff06a429389131c58c6dc8, type: 3}
   groundCheck: {fileID: 7008196486750286001}
 --- !u!114 &6029233063476245041
