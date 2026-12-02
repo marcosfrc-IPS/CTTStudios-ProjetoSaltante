@@ -9,6 +9,10 @@ public class PlayerGrab : MonoBehaviour
     [SerializeField] private InputActionReference grabAction;
     [SerializeField] private float contactGrace = 0.1f;
 
+    private Possessable batPossessable;
+    private Collider2D myCollider;
+    private Collider2D batCollider;
+
     private Rigidbody2D body;
     private Rigidbody2D bat;
     private Vector2 offset;
@@ -21,6 +25,7 @@ public class PlayerGrab : MonoBehaviour
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+        myCollider = GetComponent<Collider2D>();
         body.sleepMode = RigidbodySleepMode2D.NeverSleep;   // senão o OnCollisionStay2D deixa de disparar quando estás parado
         moveY.enabled = false;
     }
@@ -124,6 +129,12 @@ public class PlayerGrab : MonoBehaviour
         bat = batBody;
         offset = body.position - bat.position;
 
+        batCollider = bat.GetComponent<Collider2D>();
+        batPossessable = bat.GetComponent<Possessable>();
+
+        // Os dois deixam de colidir um com o outro
+        Physics2D.IgnoreCollision(myCollider, batCollider, true);
+
         moveX.enabled = false;
         moveY.enabled = false;
         gravity.enabled = false;
@@ -131,6 +142,13 @@ public class PlayerGrab : MonoBehaviour
         body.linearVelocity = Vector2.zero;
         body.gravityScale = 0f;
         body.bodyType = RigidbodyType2D.Kinematic;
+
+        // Passa o controlo para o morcego
+        if (batPossessable != null)
+        {
+            batPossessable.Possess();
+        }
+            
     }
 
     private void FixedUpdate()
@@ -144,6 +162,9 @@ public class PlayerGrab : MonoBehaviour
     public void Detach()
     {
         if (bat == null) return;
+
+        Physics2D.IgnoreCollision(myCollider, batCollider, false);
+
         bat = null;
         batCandidate = null;
         batTimer = 0f;
@@ -151,5 +172,12 @@ public class PlayerGrab : MonoBehaviour
         body.bodyType = RigidbodyType2D.Dynamic;
         gravity.enabled = true;
         moveX.enabled = true;
+
+        // Devolve o controlo ao player (larga o morcego automaticamente)
+        Possessable myPossessable = GetComponent<Possessable>();
+        if (myPossessable != null)
+        {
+            myPossessable.Possess();
+        }
     }
 }
