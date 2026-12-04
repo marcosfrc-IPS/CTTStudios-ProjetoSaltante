@@ -5,20 +5,40 @@ using UnityEngine.UI;
 public class SettingsMenu : MonoBehaviour
 {
     [SerializeField] AudioMixer mixer;
-    [SerializeField] Slider volumeSlider;
+    [SerializeField] Slider sfxSlider;
+    [SerializeField] Slider musicSlider;
     [SerializeField] Toggle fullscreenToggle;
 
     void Start()
     {
-        volumeSlider.value = PlayerPrefs.GetFloat("Volume", 0.8f);
         fullscreenToggle.isOn = Screen.fullScreen;
-        SetVolume(volumeSlider.value);
+
+        if (PlayerPrefs.HasKey("musicVolume"))
+        {
+            musicSlider.value = PlayerPrefs.GetFloat("musicVolume");
+        }
+
+        if (PlayerPrefs.HasKey("sfxVolume"))
+        {
+            sfxSlider.value = PlayerPrefs.GetFloat("sfxVolume");
+        }
+
+        SetMusicVolume();
+        SetSfxVolume();
     }
 
-    public void SetVolume(float v)
+    public void SetSfxVolume()
     {
-        mixer.SetFloat("MasterVolume", Mathf.Log10(v) * 20); // slider -> decibels
-        PlayerPrefs.SetFloat("Volume", v);
+        float volume = sfxSlider.value;
+        mixer.SetFloat("SFXVolume", Mathf.Log10(volume) * 20f);
+        PlayerPrefs.SetFloat("sfxVolume", volume);
+    }
+
+    public void SetMusicVolume()
+    {
+        float volume = musicSlider.value;
+        mixer.SetFloat("MusicVolume", Mathf.Log10(volume) * 20f);
+        PlayerPrefs.SetFloat("musicVolume", volume);
     }
 
     public void SetFullscreen(bool on) => Screen.fullScreen = on;

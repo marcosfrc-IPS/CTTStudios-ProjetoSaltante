@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: 00dc992b329b2314cb57c32dc4eb413f
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - mixer: {instanceID: 0}
+  - volumeSlider: {instanceID: 0}
+  - fullscreenToggle: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
