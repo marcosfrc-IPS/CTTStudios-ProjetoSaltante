@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 // ============================================================
 // LevelExit
@@ -25,10 +26,7 @@ public class LevelExit : MonoBehaviour
     [SerializeField] private ExitDoor doorA;   // primeira porta de saída
     [SerializeField] private ExitDoor doorB;   // segunda porta de saída
 
-    // Lista de ações configurada no Inspector, executada quando os dois chegam.
-    [SerializeField] private UnityEvent onBothInDoors;
-
-    //[SerializeField] private LoadingScreen loadingScreen;
+    [SerializeField] private string loadingScreen;
 
     private bool triggered;   // evita disparar mais do que uma vez
 
@@ -40,9 +38,7 @@ public class LevelExit : MonoBehaviour
         if (doorA.IsOccupied && doorB.IsOccupied)
         {
             triggered = true;            // marca já, para não repetir
-            onBothInDoors.Invoke();      // executa as ações ligadas no Inspector
-
-            //loadingScreen.LoadScene(nextSceneName);
+            SceneManager.LoadScene(loadingScreen);
         }
     }
 }

@@ -18,6 +18,7 @@ namespace Assets.Scripts.Misc
 {
     public class PressurePlate : MonoBehaviour
     {
+        [SerializeField] private Animator animator;
         // true enquanto houver pelo menos 1 ser em cima da placa.
         // "=>" é uma propriedade só de leitura: calcula o valor sempre que é lida.
         public bool IsPressed => contacts > 0;
@@ -34,6 +35,7 @@ namespace Assets.Scripts.Misc
             // Paredes, projéteis e outras coisas são ignorados.
             if (collision.TryGetComponent<Possessable>(out _))
             {
+                animator.SetBool("Ativo", true);
                 contacts++;
             }
         }
@@ -44,6 +46,10 @@ namespace Assets.Scripts.Misc
             if (collision.TryGetComponent<Possessable>(out _))
             {
                 contacts--;
+                if (contacts == 0)
+                {
+                    animator.SetBool("Ativo", false);
+                }
             }
         }
     }

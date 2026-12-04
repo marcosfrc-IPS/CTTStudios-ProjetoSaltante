@@ -64,7 +64,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -123,6 +123,19 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -130,12 +143,12 @@ TextureImporter:
       name: portoes-removebg-preview_0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 297
-        width: 72
-        height: 87
+        x: 3
+        y: 298
+        width: 70
+        height: 85
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -152,12 +165,12 @@ TextureImporter:
       name: portoes-removebg-preview_1
       rect:
         serializedVersion: 2
-        x: 21
-        y: 298
-        width: 424
-        height: 259
+        x: 22
+        y: 299
+        width: 422
+        height: 257
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -174,12 +187,12 @@ TextureImporter:
       name: portoes-removebg-preview_2
       rect:
         serializedVersion: 2
-        x: 88
-        y: 298
-        width: 62
-        height: 87
+        x: 89
+        y: 299
+        width: 60
+        height: 85
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -196,12 +209,12 @@ TextureImporter:
       name: portoes-removebg-preview_3
       rect:
         serializedVersion: 2
-        x: 168
-        y: 297
-        width: 62
-        height: 87
+        x: 169
+        y: 298
+        width: 60
+        height: 85
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -218,12 +231,12 @@ TextureImporter:
       name: portoes-removebg-preview_4
       rect:
         serializedVersion: 2
-        x: 251
-        y: 298
-        width: 59
-        height: 87
+        x: 252
+        y: 299
+        width: 57
+        height: 85
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -240,12 +253,12 @@ TextureImporter:
       name: portoes-removebg-preview_5
       rect:
         serializedVersion: 2
-        x: 9
-        y: 3
-        width: 205
-        height: 291
+        x: 15
+        y: 201
+        width: 61
+        height: 92
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -262,12 +275,12 @@ TextureImporter:
       name: portoes-removebg-preview_6
       rect:
         serializedVersion: 2
-        x: 101
-        y: 197
-        width: 75
-        height: 96
+        x: 102
+        y: 201
+        width: 59
+        height: 91
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -284,12 +297,12 @@ TextureImporter:
       name: portoes-removebg-preview_7
       rect:
         serializedVersion: 2
-        x: 187
-        y: 200
-        width: 64
-        height: 94
+        x: 188
+        y: 201
+        width: 61
+        height: 93
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -306,12 +319,12 @@ TextureImporter:
       name: portoes-removebg-preview_8
       rect:
         serializedVersion: 2
-        x: 245
-        y: 5
-        width: 182
-        height: 289
+        x: 281
+        y: 201
+        width: 61
+        height: 92
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -328,12 +341,12 @@ TextureImporter:
       name: portoes-removebg-preview_9
       rect:
         serializedVersion: 2
-        x: 359
-        y: 187
-        width: 73
-        height: 107
+        x: 370
+        y: 201
+        width: 61
+        height: 92
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -350,7 +363,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f8654591ea78ec04d88ade9a1ec7b24c
     internalID: 0
     vertices: []
     indices: 
@@ -358,7 +371,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":1,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       portoes-removebg-preview_0: -8075755589587791678
       portoes-removebg-preview_1: -6381868907900877866
