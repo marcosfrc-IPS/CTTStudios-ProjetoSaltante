@@ -1,32 +1,61 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Teleport : MonoBehaviour
 {
     [SerializeField] private Teleport linkedPoint;   // o ponto do outro lado
 
+    [Header("Input")]
+    [SerializeField] private InputActionReference inputTP;
+
+    // Quem está dentro deste ponto agora (null = ninguém).
     public Rigidbody2D Occupant { get; private set; }
 
-    private static float nextSwapTime;   // partilhado por todos os pontos
+    // Frame em que ocorreu a última troca. Como os dois pontos têm este script
+    // e ambos leem a tecla F, sem isto a troca corria duas vezes no mesmo frame
+    // e voltava tudo para o sítio original. Não é um tempo de espera.
+    private static int lastSwapFrame = -1;
 
+    private void OnEnable()
+    {
+        inputTP.action.Enable();
+    }
+
+    private void OnDisable()
+    {
+        inputTP.action.Disable();
+    }
+
+    // Alguém entrou no ponto: só regista quem é. Não troca.
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Só conta criaturas controláveis (player, morcego...)
         if (other.TryGetComponent<Possessable>(out _))
         {
             Occupant = other.attachedRigidbody;
+        }
+    }
+
+    // Alguém saiu do ponto: limpa o registo.
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.attachedRigidbody == Occupant)
+        {
+            Occupant = null;
+        }
+    }
+
+    // Lê o botão a cada frame. WasPressedThisFrame é true só no frame em que carregas.
+    private void Update()
+    {
+        if (inputTP.action.WasPressedThisFrame())
+        {
             TrySwap();
         }
     }
 
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        if (other.attachedRigidbody == Occupant)
-            Occupant = null;
-    }
-    
     private void TrySwap()
     {
-        if (Time.time < nextSwapTime) return;
+        if (lastSwapFrame == Time.frameCount) return;   // o outro ponto já trocou neste frame
         if (Occupant == null || linkedPoint == null || linkedPoint.Occupant == null) return;
 
         Rigidbody2D a = Occupant;
@@ -41,6 +70,6 @@ public class Teleport : MonoBehaviour
         a.linearVelocity = Vector2.zero;
         b.linearVelocity = Vector2.zero;
 
-        nextSwapTime = Time.time + 1f;   // cooldown de 1 segundo
+        lastSwapFrame = Time.frameCount;
     }
 }

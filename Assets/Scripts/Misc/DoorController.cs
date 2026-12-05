@@ -24,6 +24,8 @@ public class DoorController : MonoBehaviour
     [SerializeField] private PressurePlate plateB;    // segunda placa
     [SerializeField] private Collider2D[] doors;      // colliders das portas a abrir
 
+    [SerializeField] private bool stayOpen = true; // depois de abrir, não volta a fechar
+
     private bool doorsOpen;   // estado atual, para só mudar quando há alteração
 
     // Garante que o jogo começa com as portas fechadas.
@@ -35,6 +37,8 @@ public class DoorController : MonoBehaviour
     // A cada frame verifica se as duas placas estão pisadas.
     private void Update()
     {
+        if (stayOpen && doorsOpen) return;
+
         bool bothPressed = plateA.IsPressed && plateB.IsPressed;
 
         // Só mexe nos colliders quando o estado muda (e não a cada frame).
@@ -49,6 +53,10 @@ public class DoorController : MonoBehaviour
     private void SetDoors(bool open)
     {
         doorsOpen = open;
+
+        // Anima as duas placas ao mesmo tempo, só quando as duas estão pisadas
+        if (plateA != null) plateA.SetActiveVisual(open);
+        if (plateB != null) plateB.SetActiveVisual(open);
 
         foreach (Collider2D door in doors)
         {

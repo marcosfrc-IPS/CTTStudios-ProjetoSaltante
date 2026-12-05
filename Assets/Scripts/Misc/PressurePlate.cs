@@ -26,7 +26,7 @@ namespace Assets.Scripts.Misc
         // Quantos seres estão em cima da placa agora.
         // Usa-se um contador (e não um bool) para não falhar quando
         // um ser tem vários colliders ou quando dois seres pisam a mesma placa.
-        private int contacts;
+        [SerializeField] private int contacts;
 
         // Alguém entrou na placa.
         private void OnTriggerEnter2D(Collider2D collision)
@@ -35,7 +35,6 @@ namespace Assets.Scripts.Misc
             // Paredes, projéteis e outras coisas são ignorados.
             if (collision.TryGetComponent<Possessable>(out _))
             {
-                animator.SetBool("Ativo", true);
                 contacts++;
             }
         }
@@ -45,11 +44,16 @@ namespace Assets.Scripts.Misc
         {
             if (collision.TryGetComponent<Possessable>(out _))
             {
-                contacts--;
-                if (contacts == 0)
-                {
-                    animator.SetBool("Ativo", false);
-                }
+                // Mathf.Max impede que o contador fique negativo
+                contacts = Mathf.Max(0, contacts - 1);
+            }
+        }
+
+        public void SetActiveVisual(bool active)
+        {
+            if (animator != null)
+            {
+                animator.SetBool("Ativo", active);
             }
         }
     }

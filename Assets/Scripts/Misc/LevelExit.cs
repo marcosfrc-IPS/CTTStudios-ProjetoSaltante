@@ -26,19 +26,28 @@ public class LevelExit : MonoBehaviour
     [SerializeField] private ExitDoor doorA;   // primeira porta de saída
     [SerializeField] private ExitDoor doorB;   // segunda porta de saída
 
-    [SerializeField] private string loadingScreen;
+    [SerializeField] private string nextScene;
 
     private bool triggered;   // evita disparar mais do que uma vez
 
     private void Update()
     {
         if (triggered) return;   // já disparou: não faz mais nada
-
+        
         // As duas portas têm de estar ocupadas ao mesmo tempo.
         if (doorA.IsOccupied && doorB.IsOccupied)
         {
-            triggered = true;            // marca já, para não repetir
-            SceneManager.LoadScene(loadingScreen);
+            triggered = true;
+
+            string current = SceneManager.GetActiveScene().name;
+
+            if (string.IsNullOrEmpty(nextScene) || nextScene == current)
+            {
+                return;
+            }
+
+            Death.ResetDeath();
+            SceneManager.LoadScene(nextScene);
         }
     }
 }

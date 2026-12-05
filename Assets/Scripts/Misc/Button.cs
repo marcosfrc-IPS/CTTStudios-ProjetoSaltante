@@ -2,14 +2,20 @@ using UnityEngine;
 
 public class Button : MonoBehaviour
 {
-    [SerializeField] private GameObject wall;
+    [SerializeField] private GameObject[] wall;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (Possessable.Current != null && collision.gameObject == Possessable.Current.gameObject)
+        if (collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Bat"))
         {
-            Destroy(wall);
-            Possessable.Current.ReturnToPrevious();
+            foreach (GameObject obj in wall)
+            {
+                Destroy(obj);
+                if (Possessable.Current != null)
+                {
+                    Possessable.Current.ReturnToPrevious();
+                }
+            }
         }
     }
 }
