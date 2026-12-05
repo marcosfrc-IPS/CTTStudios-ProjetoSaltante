@@ -22,7 +22,7 @@ public class ExitDoor : MonoBehaviour
     public bool IsOccupied => contacts > 0;
 
     // Quantos seres estão dentro da porta agora.
-    private int contacts;
+    [SerializeField] private int contacts;
 
     // Alguém entrou na porta.
     private void OnTriggerEnter2D(Collider2D collision)
@@ -39,7 +39,7 @@ public class ExitDoor : MonoBehaviour
     {
         if (collision.TryGetComponent<Possessable>(out _))
         {
-            contacts--;
+            contacts = Mathf.Max(0, contacts - 1);
         }
     }
 }

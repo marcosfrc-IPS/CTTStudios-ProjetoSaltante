@@ -22,16 +22,20 @@ public class Possessable : MonoBehaviour
     // Quem estava ativo antes de eu ser possuído (para poder voltar).
     private List<Possessable> previousGroup = new List<Possessable>();
 
-    private Rigidbody2D rb;
+    private Rigidbody2D body;
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
+        body = GetComponent<Rigidbody2D>();
 
         if (startPossessed)
+        {
             Activate();
+        }
         else
+        {
             SetScripts(false);   // começa "adormecido"
+        }
     }
 
     // Se este objeto for destruído, tira-o da lista para não ficar lixo lá.
@@ -44,11 +48,15 @@ public class Possessable : MonoBehaviour
     // Possuir este ser: larga TODOS os que estavam ativos e passa a ser este.
     public void Possess()
     {
-        previousGroup = new List<Possessable>(active);   // guarda quem estava ativo
+        if (Current == this) return;   // já está possuído: não apagar o previousGroup
+
+        previousGroup = new List<Possessable>(active);
         previousGroup.Remove(this);
 
         foreach (Possessable p in previousGroup)
-            p.Release();                                  // os players deixam de andar
+        {
+            p.Release();
+        }
 
         Current = this;
         Activate();
@@ -66,14 +74,18 @@ public class Possessable : MonoBehaviour
         Current = null;
 
         foreach (Possessable p in group)
+        {
             p.Activate();
+        } 
     }
 
     // Liga os scripts deste ser e regista-o como ativo.
     private void Activate()
     {
         if (!active.Contains(this))
+        {
             active.Add(this);
+        }   
 
         IsPossessed = true;
         SetScripts(true);
@@ -87,13 +99,21 @@ public class Possessable : MonoBehaviour
         SetScripts(false);
 
         // Pára só na horizontal; na vertical a gravidade continua a atuar.
-        if (rb != null)
-            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        if (body != null)
+        {
+            body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+        }
+            
     }
 
     private void SetScripts(bool value)
     {
         foreach (MonoBehaviour script in scripts)
-            script.enabled = value;
+        {
+            if (script != null)
+            {
+                script.enabled = value;
+            }  
+        }
     }
 }

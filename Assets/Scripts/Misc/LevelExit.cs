@@ -45,8 +45,6 @@ public class LevelExit : MonoBehaviour
             {
                 return;
             }
-
-            Death.ResetDeath();
             SceneManager.LoadScene(nextScene);
         }
     }

@@ -10,13 +10,11 @@ public class SpikesOff : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (moving) return;
-
-        // Só reage a seres controláveis (player, morcego...)
-        if (collision.TryGetComponent<Possessable>(out _))
+        if (Possessable.Current != null)
         {
-            moving = true;
+            Possessable.Current.ReturnToPrevious();
         }
+        moving = true;   // os espinhos mexem-se com qualquer ser
     }
 
     private void Update()

@@ -4562,7 +4562,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Button
   wall:
-  - {fileID: 0}
+  - {fileID: 777298632}
 --- !u!1 &279193840
 GameObject:
   m_ObjectHideFlags: 0
@@ -12961,7 +12961,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::button
   wall:
-  - {fileID: 0}
+  - {fileID: 42977072}
 --- !u!1 &743642765
 GameObject:
   m_ObjectHideFlags: 0

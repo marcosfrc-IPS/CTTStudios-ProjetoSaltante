@@ -3382,6 +3382,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door2
       objectReference: {fileID: 0}
+    - target: {fileID: 4311319845931192741, guid: 6c41f71f92f62f344a32a88094f3aa7f, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7418213760356646606, guid: 6c41f71f92f62f344a32a88094f3aa7f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -55.294483
@@ -5928,6 +5932,10 @@ PrefabInstance:
     - target: {fileID: 4280147526631578308, guid: 102c4a67f9f188547973c92884b53fc1, type: 3}
       propertyPath: m_Name
       value: Door1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865170419651890979, guid: 102c4a67f9f188547973c92884b53fc1, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9027516277401016428, guid: 102c4a67f9f188547973c92884b53fc1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -18510,6 +18518,7 @@ GameObject:
   - component: {fileID: 1165363006}
   - component: {fileID: 1165363005}
   - component: {fileID: 1165363004}
+  - component: {fileID: 1165363007}
   m_Layer: 3
   m_Name: Spikes
   m_TagString: Untagged
@@ -18547,7 +18556,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -18637,6 +18646,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1165363007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165363003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c09c04f898fd6b47a2237cef6b0c1de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Death
 --- !u!1 &1175101065
 GameObject:
   m_ObjectHideFlags: 0
@@ -21997,6 +22018,14 @@ PrefabInstance:
       propertyPath: plateB
       value: 
       objectReference: {fileID: 183135369}
+    - target: {fileID: 5589943494178166177, guid: e009114c91ecf464ca521ecf1a531d07, type: 3}
+      propertyPath: 'doors.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2105397275}
+    - target: {fileID: 5589943494178166177, guid: e009114c91ecf464ca521ecf1a531d07, type: 3}
+      propertyPath: 'doors.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1912938957}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -30647,6 +30676,11 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!61 &1912938957 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 4311319845931192741, guid: 6c41f71f92f62f344a32a88094f3aa7f, type: 3}
+  m_PrefabInstance: {fileID: 213873449}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1914294821
 GameObject:
   m_ObjectHideFlags: 0
@@ -30840,6 +30874,7 @@ GameObject:
   - component: {fileID: 1920160761}
   - component: {fileID: 1920160760}
   - component: {fileID: 1920160759}
+  - component: {fileID: 1920160762}
   m_Layer: 3
   m_Name: Spikes2
   m_TagString: Untagged
@@ -30877,7 +30912,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -30967,6 +31002,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1920160762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1920160758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c09c04f898fd6b47a2237cef6b0c1de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Death
 --- !u!1 &1922023244
 GameObject:
   m_ObjectHideFlags: 0
@@ -32972,6 +33019,11 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!61 &2105397275 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 7865170419651890979, guid: 102c4a67f9f188547973c92884b53fc1, type: 3}
+  m_PrefabInstance: {fileID: 365654255}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2109803862
 GameObject:
   m_ObjectHideFlags: 0

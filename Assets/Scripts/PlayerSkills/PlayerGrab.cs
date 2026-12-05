@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Este script NÃO pode estar na lista "Scripts" do Possessable: tem de ficar sempre ligado.
 public class PlayerGrab : MonoBehaviour
 {
     [SerializeField] private PlayerMovement moveX;
@@ -9,23 +10,31 @@ public class PlayerGrab : MonoBehaviour
     [SerializeField] private InputActionReference grabAction;
     [SerializeField] private float contactGrace = 0.1f;
 
+    public bool IsRiding => bat != null;   // lido pela placa de pressão
+
+    private Possessable myPossessable;
     private Possessable batPossessable;
     private Collider2D myCollider;
     private Collider2D batCollider;
 
     private Rigidbody2D body;
     private Rigidbody2D bat;
-    private Vector2 offset;
-    private bool isGrabbing;
-
-    private float wallTimer;                
-    private float batTimer;                 
     private Rigidbody2D batCandidate;
+    private Vector2 offset;
+
+    private bool isGrabbing;
+    private bool canGrab = true;   // só agarra de novo depois de largares o botão
+    private float wallTimer;
+    private float batTimer;
+
+    // true se ESTE player é um dos que estão a ser controlados agora
+    private bool IsControlled => myPossessable != null && myPossessable.IsPossessed;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         myCollider = GetComponent<Collider2D>();
+        myPossessable = GetComponent<Possessable>();
         body.sleepMode = RigidbodySleepMode2D.NeverSleep;   // senão o OnCollisionStay2D deixa de disparar quando estás parado
         moveY.enabled = false;
     }
@@ -42,17 +51,15 @@ public class PlayerGrab : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Bat"))
-        {
-            batCandidate = collision.rigidbody;
-            batTimer = contactGrace;
-        }
-        else if (collision.gameObject.CompareTag("GrabWall"))
-        {
-            wallTimer = contactGrace;
-        }
+        RegisterContact(collision);
     }
+
     private void OnCollisionStay2D(Collision2D collision)
+    {
+        RegisterContact(collision);
+    }
+
+    private void RegisterContact(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Bat"))
         {
@@ -72,33 +79,48 @@ public class PlayerGrab : MonoBehaviour
 
         bool wantsToGrab = grabAction.action.IsPressed();
 
-        // Agarrado ao morcego: larga quando soltas o botão
+        if (!wantsToGrab)
+        {
+            canGrab = true;
+        }
+
+        // Agarrado ao morcego: larga se ele deixou de ser controlado (placa, espinhos) ou se soltei o botão.
+        // Soltar o botão não tira o controlo do morcego.
         if (bat != null)
         {
-            if (!wantsToGrab)
+            if (batPossessable == null || !batPossessable.IsPossessed || !wantsToGrab)
             {
                 Detach();
             }
             return;
         }
 
-        // Agarra o morcego se segurares o botão enquanto o tocas
-        if (wantsToGrab && batTimer > 0f && batCandidate != null)
+        // Agarra o morcego: só se ele já estiver a ser controlado
+        if (canGrab && wantsToGrab && batTimer > 0f && batCandidate != null &&
+            batCandidate.TryGetComponent<Possessable>(out Possessable candidate) && candidate.IsPossessed)
         {
-            Attach(batCandidate);
+            Attach(batCandidate, candidate);
             return;
         }
 
-        // Parede
+        // Parede: só se este player estiver a ser controlado
         bool touchingWall = wallTimer > 0f;
 
-        if (touchingWall && wantsToGrab && !isGrabbing)
+        if (IsControlled && canGrab && touchingWall && wantsToGrab && !isGrabbing)
         {
             StartGrab();
         }
         else if (isGrabbing && (!wantsToGrab || !touchingWall))
         {
             StopGrab();
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (bat != null)
+        {
+            body.MovePosition(bat.position + offset);
         }
     }
 
@@ -119,18 +141,17 @@ public class PlayerGrab : MonoBehaviour
         isGrabbing = false;
 
         moveY.enabled = false;
-        moveX.enabled = true;
-        gravity.enabled = true;
+        RestoreControl();
     }
 
-    private void Attach(Rigidbody2D batBody)
+    private void Attach(Rigidbody2D batBody, Possessable batPoss)
     {
         isGrabbing = false;
         bat = batBody;
+        batPossessable = batPoss;
         offset = body.position - bat.position;
 
         batCollider = bat.GetComponent<Collider2D>();
-        batPossessable = bat.GetComponent<Possessable>();
 
         // Os dois deixam de colidir um com o outro
         Physics2D.IgnoreCollision(myCollider, batCollider, true);
@@ -142,21 +163,6 @@ public class PlayerGrab : MonoBehaviour
         body.linearVelocity = Vector2.zero;
         body.gravityScale = 0f;
         body.bodyType = RigidbodyType2D.Kinematic;
-
-        // Passa o controlo para o morcego
-        if (batPossessable != null)
-        {
-            batPossessable.Possess();
-        }
-            
-    }
-
-    private void FixedUpdate()
-    {
-        if (bat != null)
-        {
-            body.MovePosition(bat.position + offset);
-        }
     }
 
     public void Detach()
@@ -166,18 +172,19 @@ public class PlayerGrab : MonoBehaviour
         Physics2D.IgnoreCollision(myCollider, batCollider, false);
 
         bat = null;
+        batPossessable = null;
         batCandidate = null;
         batTimer = 0f;
+        canGrab = false;   // evita agarrar outra vez de imediato
 
         body.bodyType = RigidbodyType2D.Dynamic;
-        gravity.enabled = true;
-        moveX.enabled = true;
+        RestoreControl();
+    }
 
-        // Devolve o controlo ao player (larga o morcego automaticamente)
-        Possessable myPossessable = GetComponent<Possessable>();
-        if (myPossessable != null)
-        {
-            myPossessable.Possess();
-        }
+    // A gravidade volta sempre. O movimento só volta se este player estiver a ser controlado.
+    private void RestoreControl()
+    {
+        gravity.enabled = true;
+        moveX.enabled = IsControlled;
     }
 }
