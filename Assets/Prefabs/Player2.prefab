@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 569189026211134146}
   - component: {fileID: 3584769738227581551}
   m_Layer: 0
-  m_Name: wallSource
+  m_Name: walkSource
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -179,6 +179,10 @@ GameObject:
   - component: {fileID: 5706058395073455102}
   - component: {fileID: 3710541693603639142}
   - component: {fileID: 7202742392525911384}
+  - component: {fileID: 8797750023918212131}
+  - component: {fileID: 1850408294613542452}
+  - component: {fileID: 7784418457350716424}
+  - component: {fileID: 3940135357927310178}
   m_Layer: 0
   m_Name: Player2
   m_TagString: Player
@@ -461,6 +465,73 @@ MonoBehaviour:
   - {fileID: 5706058395073455102}
   - {fileID: 3710541693603639142}
   startPossessed: 1
+--- !u!114 &8797750023918212131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6715967447814046984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92cb3facdfe301246bd887d839375abc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NoClip
+  moveAction: {fileID: -5179734120483165479, guid: c254a26f1dff06a429389131c58c6dc8, type: 3}
+  useArrowsWhenSeparated: 0
+  flySpeed: 30
+  acceleration: 30
+  scriptsToDisable:
+  - {fileID: 5706058395073455102}
+  - {fileID: 6347348600824738823}
+  - {fileID: 8935507234509276152}
+--- !u!114 &1850408294613542452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6715967447814046984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2218cd89bbafedc41a3ed369a7aec289, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SeparatePlayers
+  anyPlayerAction: {fileID: 0}
+--- !u!114 &7784418457350716424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6715967447814046984}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dc3819829b8148499524b1e859618bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerJumpArrows
+  jumpSpeed: 64
+  groundCheck: {fileID: 5754457686677525589}
+  audioSource: {fileID: 6644726505835031700}
+  jumpSfx: {fileID: 8300000, guid: cc7f3e87c0e86b7429b1ca8864bb69c1, type: 3}
+--- !u!114 &3940135357927310178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6715967447814046984}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e42b4252d16e2f04da06f12cc7e53e6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementArrows
+  maxSpeed: 32
+  groundCheck: {fileID: 5754457686677525589}
+  animator: {fileID: 3012653376146451309}
+  spriteRenderer: {fileID: 6194037460241795251}
+  walkSource: {fileID: 3584769738227581551}
+  moveInput: 0
 --- !u!1 &6901257986586488819
 GameObject:
   m_ObjectHideFlags: 0

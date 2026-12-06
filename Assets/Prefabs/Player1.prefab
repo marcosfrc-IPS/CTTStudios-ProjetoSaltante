@@ -438,6 +438,7 @@ GameObject:
   - component: {fileID: 6503581529567371796}
   - component: {fileID: 1706945434591803837}
   - component: {fileID: 7433135534265365648}
+  - component: {fileID: 8274901736387292050}
   m_Layer: 0
   m_Name: Player1
   m_TagString: Player
@@ -735,3 +736,23 @@ MonoBehaviour:
   - {fileID: 4436105765145171057}
   - {fileID: 3455857512028885804}
   startPossessed: 1
+--- !u!114 &8274901736387292050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7607300573555994484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92cb3facdfe301246bd887d839375abc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NoClip
+  moveAction: {fileID: -5179734120483165479, guid: c254a26f1dff06a429389131c58c6dc8, type: 3}
+  useArrowsWhenSeparated: 0
+  flySpeed: 30
+  acceleration: 30
+  scriptsToDisable:
+  - {fileID: 7240335739376254548}
+  - {fileID: 4436105765145171057}
+  - {fileID: 3455857512028885804}
