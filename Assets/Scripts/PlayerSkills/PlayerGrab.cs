@@ -9,6 +9,7 @@ public class PlayerGrab : MonoBehaviour
     [SerializeField] private Gravity gravity;
     [SerializeField] private InputActionReference grabAction;
     [SerializeField] private float contactGrace = 0.1f;
+    [SerializeField] private Animator animator;
 
     public bool IsRiding => bat != null;   // lido pela placa de pressão
 
@@ -113,6 +114,10 @@ public class PlayerGrab : MonoBehaviour
         else if (isGrabbing && (!wantsToGrab || !touchingWall))
         {
             StopGrab();
+        }
+        if (isGrabbing == true) ;
+        {
+            animator.SetBool("Grabbing", isGrabbing);
         }
     }
 
