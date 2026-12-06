@@ -8,6 +8,10 @@ public class Teleport : MonoBehaviour
     [Header("Input")]
     [SerializeField] private InputActionReference inputTP;
 
+    [Header("SFX")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip teleportSfx;
+
     // Quem está dentro deste ponto agora (null = ninguém).
     public Rigidbody2D Occupant { get; private set; }
 
@@ -69,6 +73,11 @@ public class Teleport : MonoBehaviour
 
         a.linearVelocity = Vector2.zero;
         b.linearVelocity = Vector2.zero;
+
+        if (audioSource != null && teleportSfx != null)
+        {
+            audioSource.PlayOneShot(teleportSfx);
+        }
 
         lastSwapFrame = Time.frameCount;
     }

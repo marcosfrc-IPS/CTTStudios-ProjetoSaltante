@@ -35,6 +35,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/nivel6.unity
     guid: 8af44bbfdc6c98b4a8b0abeacf05e4bc
+  - enabled: 1
+    path: Assets/Scenes/lore.unity
+    guid: f069ad073a0c4ec4f97b5c75254d837f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

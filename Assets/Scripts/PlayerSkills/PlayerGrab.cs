@@ -11,6 +11,10 @@ public class PlayerGrab : MonoBehaviour
     [SerializeField] private float contactGrace = 0.1f;
     [SerializeField] private Animator animator;
 
+    [Header("SFX")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip climbSfx;
+
     public bool IsRiding => bat != null;   // lido pela placa de pressão
 
     private Possessable myPossessable;
@@ -38,6 +42,11 @@ public class PlayerGrab : MonoBehaviour
         myPossessable = GetComponent<Possessable>();
         body.sleepMode = RigidbodySleepMode2D.NeverSleep;   // senão o OnCollisionStay2D deixa de disparar quando estás parado
         moveY.enabled = false;
+
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
     }
 
     private void OnEnable()
@@ -115,10 +124,6 @@ public class PlayerGrab : MonoBehaviour
         {
             StopGrab();
         }
-        if (isGrabbing == true) ;
-        {
-            animator.SetBool("Grabbing", isGrabbing);
-        }
     }
 
     private void FixedUpdate()
@@ -132,6 +137,12 @@ public class PlayerGrab : MonoBehaviour
     private void StartGrab()
     {
         isGrabbing = true;
+        SetGrabAnim(true);
+
+        if (audioSource != null && climbSfx != null)
+        {
+            audioSource.PlayOneShot(climbSfx);
+        }
 
         moveX.enabled = false;
         moveY.enabled = true;
@@ -144,6 +155,7 @@ public class PlayerGrab : MonoBehaviour
     private void StopGrab()
     {
         isGrabbing = false;
+        SetGrabAnim(false);
 
         moveY.enabled = false;
         RestoreControl();
@@ -152,6 +164,8 @@ public class PlayerGrab : MonoBehaviour
     private void Attach(Rigidbody2D batBody, Possessable batPoss)
     {
         isGrabbing = false;
+        SetGrabAnim(false);
+
         bat = batBody;
         batPossessable = batPoss;
         offset = body.position - bat.position;
@@ -191,5 +205,13 @@ public class PlayerGrab : MonoBehaviour
     {
         gravity.enabled = true;
         moveX.enabled = IsControlled;
+    }
+
+    private void SetGrabAnim(bool value)
+    {
+        if (animator != null)
+        {
+            animator.SetBool("Grabbing", value);
+        }
     }
 }

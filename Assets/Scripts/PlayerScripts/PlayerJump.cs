@@ -15,7 +15,9 @@ public class PlayerJump : MonoBehaviour
     //Referencia ao script que verifica se o jogador esta no chao
     [SerializeField] private PlayerGroundCheck groundCheck;
 
-
+    [Header("SFX")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip jumpSfx;
 
     private Rigidbody2D body;
     private bool jumpRequested;
@@ -57,6 +59,11 @@ public class PlayerJump : MonoBehaviour
             jumpRequested = false;
             //Define a velocidade vertical inicial para cima mantendo a velocidade horizontal
             body.linearVelocity = new Vector2(body.linearVelocity.x, jumpSpeed);
+
+            if (audioSource != null && jumpSfx != null)
+            {
+                audioSource.PlayOneShot(jumpSfx);
+            }
         }
     }
 }

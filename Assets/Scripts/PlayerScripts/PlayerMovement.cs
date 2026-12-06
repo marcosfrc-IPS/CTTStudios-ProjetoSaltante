@@ -18,6 +18,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] public SpriteRenderer spriteRenderer;
 
+    [Header("SFX")]
+    [SerializeField] private AudioSource walkSource; //AudioSource com o clip walk e Loop ligado
+
     //Taxas de aceleracao e desaceleracao calculadas no Awake
     private float groundAcceleration;
     private float groundDeceleration;
@@ -46,7 +49,7 @@ public class PlayerMovement : MonoBehaviour
         {
             body.freezeRotation = true;
         }
-        if(spriteRenderer == null)
+        if (spriteRenderer == null)
         {
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         }
@@ -68,6 +71,12 @@ public class PlayerMovement : MonoBehaviour
         {
             moveAction.action.Disable();
         }
+
+        //Para o som de andar quando o script e desligado
+        if (walkSource != null)
+        {
+            walkSource.Stop();
+        }
     }
 
     private void Update()
@@ -82,7 +91,7 @@ public class PlayerMovement : MonoBehaviour
             moveInput = 0f;
         }
         //Flip do personagem quando ele carrega no A, ou seja anda para tras.
-        if(spriteRenderer != null)
+        if (spriteRenderer != null)
         {
             if (moveInput > 0.01f)
             {
@@ -90,7 +99,7 @@ public class PlayerMovement : MonoBehaviour
             }
             else if (moveInput < -0.01f)
             {
-                spriteRenderer.flipX=true;
+                spriteRenderer.flipX = true;
             }
         }
         // Controlar a animação de corrida
@@ -106,6 +115,25 @@ public class PlayerMovement : MonoBehaviour
         if (groundCheck != null)
         {
             IsGrounded = groundCheck.IsGrounded;
+        }
+
+        HandleWalkSound();
+    }
+
+    //Toca o som de andar enquanto esta no chao e ha input, e para quando deixa de haver
+    private void HandleWalkSound()
+    {
+        if (walkSource == null) return;
+
+        bool shouldPlay = IsGrounded && Mathf.Abs(moveInput) > 0.01f;
+
+        if (shouldPlay && !walkSource.isPlaying)
+        {
+            walkSource.Play();
+        }
+        else if (!shouldPlay && walkSource.isPlaying)
+        {
+            walkSource.Stop();
         }
     }
 

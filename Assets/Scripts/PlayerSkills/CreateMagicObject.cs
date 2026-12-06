@@ -13,6 +13,10 @@ public class CreateMagicObject : MonoBehaviour
     [SerializeField] public GameObject prefabMagic;
     [SerializeField] private float spawnOffsetX = 1f;
 
+    [Header("SFX")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip magicShootSfx;
+
     private void OnEnable()
     {
         if (inputCreateMagic != null && inputCreateMagic.action != null)
@@ -48,6 +52,11 @@ public class CreateMagicObject : MonoBehaviour
             posicaoSpawn.z = 0f;
 
             GameObject instancia = Instantiate(prefabMagic, posicaoSpawn, Quaternion.identity);
+
+            if (audioSource != null && magicShootSfx != null)
+            {
+                audioSource.PlayOneShot(magicShootSfx);
+            }
 
             MagicObject magic = instancia.GetComponent<MagicObject>();
             if (magic != null)

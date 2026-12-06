@@ -19,6 +19,11 @@ namespace Assets.Scripts.Misc
     public class PressurePlate : MonoBehaviour
     {
         [SerializeField] private Animator animator;
+
+        [Header("SFX")]
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip plateSfx;
+
         // true enquanto houver pelo menos 1 ser em cima da placa.
         // "=>" é uma propriedade só de leitura: calcula o valor sempre que é lida.
         public bool IsPressed => contacts > 0;
@@ -36,6 +41,12 @@ namespace Assets.Scripts.Misc
             if (collision.TryGetComponent<Possessable>(out _))
             {
                 contacts++;
+
+                // Só toca quando alguém pisa a placa vazia
+                if (contacts == 1 && audioSource != null && plateSfx != null)
+                {
+                    audioSource.PlayOneShot(plateSfx);
+                }
             }
         }
 
