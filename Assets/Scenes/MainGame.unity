@@ -6175,7 +6175,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0023210943, y: -0.0011831708}
+  m_Offset: {x: -0.0023210943, y: -0.00037248433}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -6185,7 +6185,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.15908608, y: 0.15634212}
+  m_Size: {x: 0.15908608, y: 0.13035324}
   m_EdgeRadius: 0
 --- !u!212 &573899415
 SpriteRenderer:
@@ -12499,7 +12499,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0023210943, y: -0.0011831708}
+  m_Offset: {x: -0.00087261945, y: 0.00021677092}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -12509,7 +12509,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.15908608, y: 0.15634212}
+  m_Size: {x: 0.16198303, y: 0.13002303}
   m_EdgeRadius: 0
 --- !u!212 &1192482212
 SpriteRenderer:

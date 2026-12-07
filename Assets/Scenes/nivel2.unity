@@ -8863,8 +8863,16 @@ PrefabInstance:
       value: 0.13008323
       objectReference: {fileID: 0}
     - target: {fileID: 1764090448114723258, guid: 4b7392ee63a3cf847b22fa2ca6118c65, type: 3}
+      propertyPath: m_Size.y
+      value: 0.12323344
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764090448114723258, guid: 4b7392ee63a3cf847b22fa2ca6118c65, type: 3}
       propertyPath: m_Offset.x
-      value: 0.00038251653
+      value: 0.0003825128
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764090448114723258, guid: 4b7392ee63a3cf847b22fa2ca6118c65, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.003937006
       objectReference: {fileID: 0}
     - target: {fileID: 4599413407106065225, guid: 4b7392ee63a3cf847b22fa2ca6118c65, type: 3}
       propertyPath: m_Name
@@ -33388,6 +33396,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1764090448114723258, guid: 4b7392ee63a3cf847b22fa2ca6118c65, type: 3}
+      propertyPath: m_Size.y
+      value: 0.11335416
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764090448114723258, guid: 4b7392ee63a3cf847b22fa2ca6118c65, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.008876644
+      objectReference: {fileID: 0}
     - target: {fileID: 4599413407106065225, guid: 4b7392ee63a3cf847b22fa2ca6118c65, type: 3}
       propertyPath: m_Name
       value: Spikes2
