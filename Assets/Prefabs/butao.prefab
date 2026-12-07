@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 488261981565580073}
   - component: {fileID: 1719789434891607546}
   - component: {fileID: 2334900831836309233}
+  - component: {fileID: -7262604263933306811}
   m_Layer: 0
   m_Name: butao
   m_TagString: Untagged
@@ -156,6 +157,19 @@ MonoBehaviour:
   - {fileID: 0}
   audioSource: {fileID: 790631604144458492}
   buttonSfx: {fileID: 8300000, guid: 47ad2a0d33ed7664f837a9055d3063a6, type: 3}
+--- !u!114 &-7262604263933306811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1180886246671677217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7788e79c7f284a4478394d52062eeca6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetMixerOutput
+  outputGroup: {fileID: -718005447741622489, guid: c36b84ddbc2738345946dd5c837185fe, type: 2}
 --- !u!1 &8331784760591081819
 GameObject:
   m_ObjectHideFlags: 0

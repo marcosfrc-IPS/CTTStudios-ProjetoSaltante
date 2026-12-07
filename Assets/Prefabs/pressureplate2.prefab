@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 9137387131615414409}
   - component: {fileID: 1732424285518284441}
   - component: {fileID: 8106148484034621535}
+  - component: {fileID: -7293540642035583444}
   m_Layer: 0
   m_Name: pressureplate2
   m_TagString: Untagged
@@ -156,6 +157,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.4, y: 0.55}
   m_EdgeRadius: 0
+--- !u!114 &-7293540642035583444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567026113406355663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7788e79c7f284a4478394d52062eeca6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetMixerOutput
+  outputGroup: {fileID: -718005447741622489, guid: c36b84ddbc2738345946dd5c837185fe, type: 2}
 --- !u!1 &3013727646069976989
 GameObject:
   m_ObjectHideFlags: 0
