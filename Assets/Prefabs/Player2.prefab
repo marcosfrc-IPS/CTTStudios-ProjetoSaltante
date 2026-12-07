@@ -406,7 +406,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea7d149653d4e9d4dbd79234d997815e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
-  jumpSpeed: 60
+  jumpSpeed: 65
   jumpAction: {fileID: -3300359861377855678, guid: c254a26f1dff06a429389131c58c6dc8, type: 3}
   groundCheck: {fileID: 5754457686677525589}
   audioSource: {fileID: 6644726505835031700}
@@ -510,7 +510,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dc3819829b8148499524b1e859618bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerJumpArrows
-  jumpSpeed: 64
+  jumpSpeed: 65
   groundCheck: {fileID: 5754457686677525589}
   audioSource: {fileID: 6644726505835031700}
   jumpSfx: {fileID: 8300000, guid: cc7f3e87c0e86b7429b1ca8864bb69c1, type: 3}

@@ -662,7 +662,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea7d149653d4e9d4dbd79234d997815e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
-  jumpSpeed: 60
+  jumpSpeed: 65
   jumpAction: {fileID: -3300359861377855678, guid: c254a26f1dff06a429389131c58c6dc8, type: 3}
   groundCheck: {fileID: 6008598097998364588}
   audioSource: {fileID: 439569729031208017}
