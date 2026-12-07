@@ -762,8 +762,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1276.5, y: -742.2}
-  m_SizeDelta: {x: 22.9236, y: 5.7309}
+  m_AnchoredPosition: {x: -1275.7544, y: -742.2}
+  m_SizeDelta: {x: 24.4148, y: 5.7309}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &27969152
 MonoBehaviour:
@@ -785,7 +785,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press E to cast thy spell, guide the bat with WASD
+  m_text: "Press E to cast thy spell, guide the bat with WASD\n\n Only this Knight
+    can use the spell.\n<-------------------"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 439a61ebb5e306343b777062a38420db, type: 2}
   m_sharedMaterial: {fileID: 3103954643896269793, guid: 439a61ebb5e306343b777062a38420db, type: 2}
@@ -45564,7 +45565,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1307.5, y: -696.1}
+  m_AnchoredPosition: {x: -1313.89, y: -702.55}
   m_SizeDelta: {x: 19.9489, y: 3.4561}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1946857855
@@ -45587,7 +45588,15 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Hold Q to climb
+  m_text: 'Hold Q to climb
+
+
+
+    Only this Knight can climb or hold
+
+    <--------
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 439a61ebb5e306343b777062a38420db, type: 2}
   m_sharedMaterial: {fileID: 3103954643896269793, guid: 439a61ebb5e306343b777062a38420db, type: 2}
