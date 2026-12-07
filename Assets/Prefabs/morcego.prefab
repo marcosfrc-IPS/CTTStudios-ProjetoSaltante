@@ -171,11 +171,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc8d63b387798ce428944d39d4d73e2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  maxSpeed: 16
+  maxSpeed: 25
   moveAction: {fileID: -5179734120483165479, guid: c254a26f1dff06a429389131c58c6dc8, type: 3}
   groundCheck: {fileID: 0}
   animator: {fileID: 0}
   spriteRenderer: {fileID: 0}
+  walkSource: {fileID: 0}
   moveInput: 0
 --- !u!50 &6204754413209318638
 Rigidbody2D:
@@ -216,7 +217,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab2c0937e92fe56459fe9c5c648878ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementFly
-  maxSpeed: 16
+  maxSpeed: 25
   moveAction: {fileID: -5179734120483165479, guid: c254a26f1dff06a429389131c58c6dc8, type: 3}
 --- !u!95 &7683158471929090514
 Animator:

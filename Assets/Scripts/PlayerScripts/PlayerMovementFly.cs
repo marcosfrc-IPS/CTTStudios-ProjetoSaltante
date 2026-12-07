@@ -4,33 +4,33 @@ using UnityEngine.InputSystem;
 public class PlayerMovementFly : MonoBehaviour
 {
     [Header("Speed")]
-    [SerializeField] private float maxSpeed; //Velocidade maxima horizontal permitida para o jogador
+    [SerializeField] private float maxSpeed; // Velocidade máxima permitida para o jogador
 
     [Header("Input")]
-    //Referencia a acao Move do Input Actions Asset
+    // Referência à ação Move do Input Actions Asset
     [SerializeField] private InputActionReference moveAction;
 
-    //Taxas de aceleracao e desaceleracao calculadas no Awake
+    // Taxas de aceleração e desaceleração calculadas no Awake
     private float acceleration;
     private float deceleration;
 
-    //Referencia ao componente de fisica e entrada vertical atual
+    // Referência ao componente de física e entrada vertical atual
     private Rigidbody2D body;
     private float moveInput;
 
     private void Awake()
     {
-        //Valores de suavizacao de movimento, os valores que estao sempre vao dar o mesmo tempo para atingir a velocidade maxima,
-        //desta forma independente da maxSpeed sempre vai ter uma boa suavizacao
-        acceleration = maxSpeed * 5.625f;    //aproximadamente 0.18s para atingir velocidade máxima
-        deceleration = maxSpeed * 3.125f;    //aproximadamente 0.32s para parar totalmente
+        // Valores de suavização de movimento: dão sempre o mesmo tempo para atingir
+        // a velocidade máxima, independentemente da maxSpeed.
+        acceleration = maxSpeed * 5.625f;    // aproximadamente 0.18s para atingir velocidade máxima
+        deceleration = maxSpeed * 3.125f;    // aproximadamente 0.32s para parar totalmente
 
         body = GetComponent<Rigidbody2D>();
     }
 
     private void OnEnable()
     {
-        //Ativa a leitura do input quando o objeto fica ativo
+        // Ativa a leitura do input quando o objeto fica ativo
         if (moveAction != null && moveAction.action != null)
         {
             moveAction.action.Enable();
@@ -39,7 +39,7 @@ public class PlayerMovementFly : MonoBehaviour
 
     private void OnDisable()
     {
-        //Desativa a leitura do input quando o objeto fica inativo
+        // Desativa a leitura do input quando o objeto fica inativo
         if (moveAction != null && moveAction.action != null)
         {
             moveAction.action.Disable();
@@ -48,7 +48,7 @@ public class PlayerMovementFly : MonoBehaviour
 
     private void Update()
     {
-        //Le o eixo vertical (y) da acao 
+        // Lê o eixo vertical (y) da ação
         if (moveAction != null && moveAction.action != null)
         {
             moveInput = moveAction.action.ReadValue<Vector2>().y;
@@ -61,33 +61,23 @@ public class PlayerMovementFly : MonoBehaviour
 
     private void FixedUpdate()
     {
-        //Margem minima para ignorar ruidos ou toques residuais no input
+        // Margem mínima para ignorar ruído ou toques residuais no input
         float validInputValue = 0.01f;
-        //Velocidade horizontal pretendida com base no input e na velocidade maxima
+        // Velocidade vertical pretendida com base no input e na velocidade máxima
         float targetSpeed = moveInput * maxSpeed;
-        //Indica se ha input horizontal significativo
+        // Indica se há input significativo
         bool hasInput = Mathf.Abs(moveInput) > validInputValue;
-        //Taxa de variacao de velocidade a aplicar neste ciclo de fisica
-        float accelerationLocal;
+        // Taxa de variação de velocidade a aplicar neste ciclo de física
+        float accelerationLocal = hasInput ? acceleration : deceleration;
 
-        if (hasInput)
-        {
-            accelerationLocal = acceleration;
-        }
-        else
-        {
-            accelerationLocal = deceleration;
-        }
-
-        //Le as velocidades atuais para atualizar apenas o eixo horizontal
+        // Lê as velocidades atuais para atualizar apenas o eixo vertical
         float currentHorizontalSpeed = body.linearVelocity.x;
-        //Le as velocidades atuais para atualizar apenas o eixo vertical
         float currentVerticalSpeed = body.linearVelocity.y;
-        //Variacao velocidade maxima permitida neste passo da fisica
-        float maxSpeedChange = acceleration * Time.fixedDeltaTime;
-        //Calcula a nova velocidade horizontal aproximando do alvo sem ultrapassar
+        // Variação de velocidade máxima permitida neste passo da física
+        float maxSpeedChange = accelerationLocal * Time.fixedDeltaTime;
+        // Calcula a nova velocidade vertical aproximando do alvo sem ultrapassar
         float newY = Mathf.MoveTowards(currentVerticalSpeed, targetSpeed, maxSpeedChange);
-        //Aplica a nova velocidade horizontal mantendo a velocidade vertical atual
+        // Aplica a nova velocidade vertical mantendo a velocidade horizontal atual
         body.linearVelocity = new Vector2(currentHorizontalSpeed, newY);
     }
 }

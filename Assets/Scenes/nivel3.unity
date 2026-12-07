@@ -762,8 +762,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1275.7544, y: -742.2}
-  m_SizeDelta: {x: 24.4148, y: 5.7309}
+  m_AnchoredPosition: {x: -1272.1, y: -746.9}
+  m_SizeDelta: {x: 54.82, y: 11.4758}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &27969152
 MonoBehaviour:
@@ -785,8 +785,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Press E to cast thy spell, guide the bat with WASD\n\n Only this Knight
-    can use the spell.\n<-------------------"
+  m_text: "Press E to cast thy spell, guide the bat with WASD\nAfter possessing the
+    bat, Press Z to switch between the bat and the knights\n Only this Knight can
+    use the spell.\n<-------------------"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 439a61ebb5e306343b777062a38420db, type: 2}
   m_sharedMaterial: {fileID: 3103954643896269793, guid: 439a61ebb5e306343b777062a38420db, type: 2}
@@ -34566,6 +34567,51 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.16, y: 0.16}
   m_EdgeRadius: 0
+--- !u!1 &1484596099
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1484596101}
+  - component: {fileID: 1484596100}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1484596100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484596099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63d133cd594ee3049b26507aaf3b1054, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PossessionToggle
+  toggleAction: {fileID: 5922157267436059690, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+--- !u!4 &1484596101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484596099}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.77601, y: -2.78692, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1492866618
 GameObject:
   m_ObjectHideFlags: 0
@@ -51047,3 +51093,4 @@ SceneRoots:
   - {fileID: 27907764}
   - {fileID: 1646857301}
   - {fileID: 1156365314}
+  - {fileID: 1484596101}
