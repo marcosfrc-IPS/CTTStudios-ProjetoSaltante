@@ -11,8 +11,6 @@ public class SettingsMenu : MonoBehaviour
 
     void Start()
     {
-        fullscreenToggle.isOn = Screen.fullScreen;
-
         if (PlayerPrefs.HasKey("musicVolume"))
         {
             musicSlider.value = PlayerPrefs.GetFloat("musicVolume");
